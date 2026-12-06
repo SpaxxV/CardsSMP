@@ -129,6 +129,7 @@ public final class CardSMP extends JavaPlugin {
             event.registrar().register(CardSMPCommands.activateCommand);
             event.registrar().register(CardSMPCommands.trustCommand);
             event.registrar().register(CardSMPCommands.boostCommand);
+            event.registrar().register(CardSMPCommands.withdrawCommand);
         });
 
         getServer().getPluginManager().registerEvents(new CardSMPEventHandlers(), this);

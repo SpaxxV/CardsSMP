@@ -76,7 +76,9 @@ public class BasicItem extends Item {
         ItemMeta meta = createItemMeta(itemStack.getItemMeta());
 
         PersistentDataContainer dataContainer = meta.getPersistentDataContainer();
+
         dataContainer.set(CardSMP.instance.getResourceKey("item_id"), PersistentDataType.STRING, key.toString());
+
 
         itemStack.setItemMeta(meta);
         return itemStack;

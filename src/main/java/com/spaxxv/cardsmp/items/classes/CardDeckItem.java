@@ -14,7 +14,6 @@ import org.bukkit.Material;
 import org.bukkit.NamespacedKey;
 import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.inventory.ItemRarity;
-import org.bukkit.inventory.meta.ItemMeta;
 
 public class CardDeckItem extends BasicItem {
     public CardDeckItem(NamespacedKey id) {

@@ -1,12 +1,8 @@
 package com.spaxxv.cardsmp.items.classes;
 
 import com.spaxxv.cardsmp.CardSMP;
-import com.spaxxv.cardsmp.abilities.AbilityManager;
-import com.spaxxv.cardsmp.abilities.AbilitySlot;
-import com.spaxxv.cardsmp.cards.Card;
 import com.spaxxv.cardsmp.cards.CardInstance;
 import com.spaxxv.cardsmp.cards.CardManager;
-import com.spaxxv.cardsmp.cards.Cards;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.format.NamedTextColor;
 import org.bukkit.GameMode;
@@ -23,6 +19,7 @@ public class CardTapeItem extends BasicItem {
     }
     @Override
     public void onInteract(PlayerInteractEvent event) {
+        CardSMP.instance.getLogger().info("Card Tape received event. Right click? " + event.getAction().isRightClick());
         if (event.getAction().isRightClick()) {
             event.setCancelled(true);
             if (CardManager.hasCard(event.getPlayer())) {
@@ -30,7 +27,12 @@ public class CardTapeItem extends BasicItem {
                 if (currentCard != null && currentCard.tearLevel > 0) {
                     currentCard.tearLevel--;
                     CardManager.equipCard(event.getPlayer(), currentCard, true);
-                    event.getPlayer().sendMessage(Component.text("Repaired your card! You are now at Tear " + currentCard.tearLevel).color(NamedTextColor.GREEN));
+                    String m = "";
+                    if (currentCard.tearLevel == 1) m = " It is now Like New.";
+                    if (currentCard.tearLevel == 2) m = " It is now Worn.";
+                    if (currentCard.tearLevel == 3) m = " It is now Torn.";
+                    event.getPlayer().sendMessage(Component.text("Your card was repaired!" + m).color(NamedTextColor.GREEN));
+                    if (event.getPlayer().getGameMode() != GameMode.CREATIVE) event.getItem().subtract();
                 } else {
                     event.getPlayer().sendMessage(Component.text("Your card does not need repaired!").color(NamedTextColor.RED));
                 }

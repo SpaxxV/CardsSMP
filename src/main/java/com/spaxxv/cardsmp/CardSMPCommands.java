@@ -357,6 +357,7 @@ public class CardSMPCommands {
             }
             return Command.SINGLE_SUCCESS;
         });
+        withdrawCommand = withdraw.build();
     }
 
     private static void activateAbility(CommandContext<CommandSourceStack> context, Player player, CardInstance cardInstance, Ability ability) {

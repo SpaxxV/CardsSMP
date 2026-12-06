@@ -132,10 +132,13 @@ public class CardSMPEventHandlers implements Listener {
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
+        CardSMP.instance.getLogger().info("Interact event received from " + event.getPlayer() + " using ItemStack " + event.getItem());
         ItemStack itemStack = event.getItem();
         if (itemStack != null) {
+            CardSMP.instance.getLogger().info("Item isn't null");
             Item item = ItemRegistry.getItemFrom(itemStack);
             if (item != null) {
+                CardSMP.instance.getLogger().info("Item has custom item class " + item);
                 item.onInteract(event);
             }
         }
@@ -318,7 +321,7 @@ public class CardSMPEventHandlers implements Listener {
                         }
                     }
                     if (AbilityManager.isActive(attacker, Cards.BOOST.ability1())) {
-                        if (CardSMP.instance.getRng().nextDouble() > Cards.BOOST.getConfigDouble("ability-1.steal-chance")) {
+                        if (CardSMP.instance.getRng().nextDouble() < Cards.BOOST.getConfigDouble("ability-1.steal-chance")) {
                             int stealAmount = Cards.BOOST.getConfigInt("ability-1.steal-amount");
                             if (player.calculateTotalExperiencePoints() < stealAmount) stealAmount = player.calculateTotalExperiencePoints();
                             player.setExperienceLevelAndProgress(player.calculateTotalExperiencePoints() - stealAmount);
@@ -446,12 +449,20 @@ public class CardSMPEventHandlers implements Listener {
                 CardInstance cardInstance = CardManager.getCard(event.getPlayer());
                 if (cardInstance != null && cardInstance.tearLevel < 5) {
                     cardInstance.tearLevel++;
-                    event.getPlayer().sendMessage(Component.text("Your card loses some of its energy. (Tear " + cardInstance.tearLevel + ")").color(NamedTextColor.RED));
+                    String m = "";
+                    if (cardInstance.tearLevel == 2) m = " It is now Worn.";
+                    if (cardInstance.tearLevel == 3) m = " It is now Torn.";
+                    if (cardInstance.tearLevel == 5) m = " It is now Ripped.";
+                    event.getPlayer().sendMessage(Component.text("Your card loses some of its energy." + m).color(NamedTextColor.RED));
                     CardManager.setCardData(event.getPlayer(), cardInstance);
                     CardInstance acardInstance = CardManager.getCard(attackingPlayer);
                     if (acardInstance != null && acardInstance.tearLevel > 0) {
                         acardInstance.tearLevel--;
-                        event.getPlayer().sendMessage(Component.text("Your card regains some of its energy. (Tear " + acardInstance.tearLevel + ")").color(NamedTextColor.GREEN));
+                        String m2 = "";
+                        if (acardInstance.tearLevel == 1) m2 = " It is now Like New.";
+                        if (acardInstance.tearLevel == 2) m2 = " It is now Worn.";
+                        if (acardInstance.tearLevel == 3) m2 = " It is now Torn.";
+                        attackingPlayer.sendMessage(Component.text("Your card regains some of its energy." + m2).color(NamedTextColor.GREEN));
                         CardManager.setCardData(attackingPlayer, acardInstance);
                     }
                 }
