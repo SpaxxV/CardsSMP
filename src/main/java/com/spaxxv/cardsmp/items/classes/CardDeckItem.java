@@ -18,7 +18,7 @@ import org.bukkit.inventory.ItemRarity;
 public class CardDeckItem extends BasicItem {
     public CardDeckItem(NamespacedKey id) {
         super(id, Material.BOOK);
-        setMaxStack(1);
+        setMaxStack(4);
         setRarity(ItemRarity.EPIC);
     }
     @Override

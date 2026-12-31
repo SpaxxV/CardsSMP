@@ -25,6 +25,7 @@ import com.spaxxv.cardsmp.ritual.Ritual;
 import com.spaxxv.cardsmp.ritual.RitualItem;
 import com.spaxxv.cardsmp.ritual.RitualManager;
 import com.spaxxv.cardsmp.trust.TrustedPlayer;
+import com.spaxxv.cardsmp.util.Cooldown;
 import com.spaxxv.cardsmp.util.CustomInventory;
 import io.papermc.paper.datacomponent.DataComponentTypes;
 import io.papermc.paper.datacomponent.item.ResolvableProfile;
@@ -38,6 +39,7 @@ import org.bukkit.attribute.Attribute;
 import org.bukkit.attribute.AttributeInstance;
 import org.bukkit.attribute.AttributeModifier;
 import org.bukkit.block.Block;
+import org.bukkit.damage.DamageSource;
 import org.bukkit.damage.DamageType;
 import org.bukkit.entity.Entity;
 import org.bukkit.entity.Fireball;
@@ -53,6 +55,7 @@ import org.bukkit.event.world.WorldSaveEvent;
 import org.bukkit.inventory.Inventory;
 import org.bukkit.inventory.InventoryHolder;
 import org.bukkit.inventory.ItemStack;
+import org.bukkit.inventory.PlayerInventory;
 import org.bukkit.persistence.PersistentDataContainer;
 import org.bukkit.persistence.PersistentDataType;
 import org.bukkit.potion.PotionEffect;
@@ -72,6 +75,7 @@ public class CardSMPEventHandlers implements Listener {
     @EventHandler
     public void onTick(ServerTickStartEvent event) {
         if (CardSMPStartAnimation.active) CardSMPStartAnimation.tick();
+        Cooldown.tick();
         RitualManager.tick();
         AbilityManager.tickAbilities();
         Collection<? extends Player> players = CardSMP.instance.getServer().getOnlinePlayers();
@@ -87,7 +91,16 @@ public class CardSMPEventHandlers implements Listener {
                 if (frozenTick == 0) {
                     playerPDC.remove(frozenKey);
                 } else {
-                    playerPDC.set(frozenKey, PersistentDataType.INTEGER, playerPDC.get(frozenKey, PersistentDataType.INTEGER) - 1);
+                    playerPDC.set(frozenKey, PersistentDataType.INTEGER, frozenTick - 1);
+                }
+            }
+            NamespacedKey dismantledKey = CardSMP.instance.getResourceKey("dismantled");
+            if (playerPDC.has(dismantledKey)) {
+                int dismantledTick = playerPDC.get(dismantledKey, PersistentDataType.INTEGER);
+                if (dismantledTick == 0) {
+                    playerPDC.remove(dismantledKey);
+                } else {
+                    playerPDC.set(dismantledKey, PersistentDataType.INTEGER, dismantledTick - 1);
                 }
             }
             BoostCard boost = (BoostCard) Cards.BOOST;
@@ -97,7 +110,7 @@ public class CardSMPEventHandlers implements Listener {
                     playerPDC.remove(boost.boostTickKey);
                     playerPDC.remove(boost.damageBoostKey);
                 } else {
-                    playerPDC.set(boost.boostTickKey, PersistentDataType.INTEGER, playerPDC.get(boost.boostTickKey, PersistentDataType.INTEGER) - 1);
+                    playerPDC.set(boost.boostTickKey, PersistentDataType.INTEGER, boostTick - 1);
                 }
             }
         }
@@ -132,13 +145,14 @@ public class CardSMPEventHandlers implements Listener {
 
     @EventHandler
     public void onInteract(PlayerInteractEvent event) {
-        CardSMP.instance.getLogger().info("Interact event received from " + event.getPlayer() + " using ItemStack " + event.getItem());
+        if (event.getPlayer().getPersistentDataContainer().has(CardSMP.instance.getResourceKey("dismantled"))) {
+            event.setCancelled(true);
+            return;
+        }
         ItemStack itemStack = event.getItem();
         if (itemStack != null) {
-            CardSMP.instance.getLogger().info("Item isn't null");
             Item item = ItemRegistry.getItemFrom(itemStack);
             if (item != null) {
-                CardSMP.instance.getLogger().info("Item has custom item class " + item);
                 item.onInteract(event);
             }
         }
@@ -234,8 +248,17 @@ public class CardSMPEventHandlers implements Listener {
 
     @EventHandler
     public void onEntityAttacked(EntityDamageByEntityEvent event) {
+        boolean f = (event.getDamager() instanceof Player);
+        if (f) {
+            Player attacker = (Player) event.getDamager();
+            if (attacker.getPersistentDataContainer().has(CardSMP.instance.getResourceKey("dismantled"))) {
+                event.setCancelled(true);
+                return;
+            }
+        }
         if (event.getEntity() instanceof Player player) {
-            if (event.getDamager() instanceof Player attacker) {
+            if (f) {
+                Player attacker = (Player) event.getDamager();
                 if (!TrustedPlayer.hasTrust(attacker, player)) {
                     if (AbilityManager.isActive(attacker, Cards.OCEAN.ability1())) {
                         AbilityInstance ability = AbilityManager.getAbilityInstance(attacker, Cards.OCEAN.ability1());
@@ -286,6 +309,15 @@ public class CardSMPEventHandlers implements Listener {
                             player.getPersistentDataContainer().set(CardSMP.instance.getResourceKey("frozen-movement"), PersistentDataType.INTEGER, Cards.FREEZE.getConfigInt("ability-2.effect-duration"));
                         }
                     }
+                    if (AbilityManager.isActive(attacker, Cards.DISMANTLE.ability1())) {
+                        AbilityInstance ability = AbilityManager.getAbilityInstance(attacker, Cards.DISMANTLE.ability1());
+                        DataString uuidString = (DataString) ability.data.get("targeted-player");
+                        if (uuidString.value.isEmpty()) {
+                            uuidString.value = player.getPlayerProfile().getId().toString();
+                            ability.remainingTicks = Cards.DISMANTLE.getConfigInt("ability.effect-duration");
+                            player.getPersistentDataContainer().set(CardSMP.instance.getResourceKey("dismantled"), PersistentDataType.INTEGER, Cards.DISMANTLE.getConfigInt("effect-duration"));
+                        }
+                    }
                     if (AbilityManager.isActive(attacker, Cards.MEDIC.ability2())) {
                         AbilityInstance ability = AbilityManager.getAbilityInstance(attacker, Cards.MEDIC.ability2());
                         String uuid = player.getPlayerProfile().getId().toString();
@@ -328,6 +360,21 @@ public class CardSMPEventHandlers implements Listener {
                             attacker.setExperienceLevelAndProgress(attacker.calculateTotalExperiencePoints() + stealAmount);
                         }
                     }
+                    if (AbilityManager.isActive(attacker, Cards.DISMANTLE.passive())) {
+                        AbilityInstance ability = AbilityManager.getAbilityInstance(attacker, Cards.DISMANTLE.passive());
+
+                        DataSubMap abilityAttackData = (DataSubMap) ability.data.get("player-hits");
+
+                        if (CardSMP.incrementHits(player, abilityAttackData, Cards.DISMANTLE.getConfigInt("passive.hit-amount"))) {
+                            PlayerInventory inventory = player.getInventory();
+                            Random rng = CardSMP.instance.getRng();
+                            int a = rng.nextInt(9);
+                            int b = rng.nextInt(9);
+                            ItemStack temp = inventory.getItem(a);
+                            inventory.setItem(a, inventory.getItem(b));
+                            inventory.setItem(b, temp);
+                        }
+                    }
                 }
                 if (!TrustedPlayer.hasTrust(player, attacker)) {
                     if (AbilityManager.isActive(player, Cards.GHOST.passive())) {
@@ -335,6 +382,12 @@ public class CardSMPEventHandlers implements Listener {
                         if (rng.nextDouble() < Cards.GHOST.getConfigDouble("passive.chance")) {
                             event.setCancelled(true);
                             attacker.addPotionEffect(new PotionEffect(PotionEffectType.SLOWNESS, Cards.GHOST.getConfigInt("passive.effect-duration"), 0));
+                        }
+                    }
+                    if (AbilityManager.isActive(player, Cards.GUARDIAN.passive())) {
+                        Random rng = CardSMP.instance.getRng();
+                        if (rng.nextDouble() < Cards.GUARDIAN.getConfigDouble("passive.chance")) {
+                            attacker.damage(Cards.GUARDIAN.getConfigInt("passive.damage"), DamageSource.builder(DamageType.THORNS).withDirectEntity(player).build());
                         }
                     }
                 }

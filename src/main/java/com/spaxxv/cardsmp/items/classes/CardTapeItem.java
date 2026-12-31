@@ -14,12 +14,11 @@ import org.bukkit.inventory.ItemRarity;
 public class CardTapeItem extends BasicItem {
     public CardTapeItem(NamespacedKey id) {
         super(id, Material.SLIME_BALL);
-        setMaxStack(1);
+        setMaxStack(8);
         setRarity(ItemRarity.RARE);
     }
     @Override
     public void onInteract(PlayerInteractEvent event) {
-        CardSMP.instance.getLogger().info("Card Tape received event. Right click? " + event.getAction().isRightClick());
         if (event.getAction().isRightClick()) {
             event.setCancelled(true);
             if (CardManager.hasCard(event.getPlayer())) {

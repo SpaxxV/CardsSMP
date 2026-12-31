@@ -74,7 +74,8 @@ public class BountyCard extends Card {
                                 Vector vector = targetLocation.subtract(centralLocation).toVector().normalize().multiply(0.25);
                                 for (int i = 0; i < 20; i++) {
                                     centralLocation.add(vector);
-                                    Particle.SONIC_BOOM.builder().location(centralLocation).extra(0).count(1).spawn();
+                                    Particle.DUST.builder().location(centralLocation).color(255, 0, 0).extra(0).count(1).spawn();
+//                                    Particle.SONIC_BOOM.builder().location(centralLocation).extra(0).count(1).spawn();
                                 }
                                 return;
                             }

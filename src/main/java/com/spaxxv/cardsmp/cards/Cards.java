@@ -3,6 +3,8 @@ package com.spaxxv.cardsmp.cards;
 import com.spaxxv.cardsmp.CardSMP;
 import com.spaxxv.cardsmp.cards.classes.*;
 import com.spaxxv.cardsmp.cards.classes.event.BloodCard;
+import com.spaxxv.cardsmp.cards.classes.event.DismantleCard;
+import com.spaxxv.cardsmp.cards.classes.event.GuardianCard;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -23,6 +25,8 @@ public class Cards {
     public static Card INFERNO;
     public static Card BOOST;
     public static EventCard BLOOD;
+    public static EventCard GUARDIAN;
+    public static EventCard DISMANTLE;
 
     public static final Map<String, Card> cards = new HashMap<>();
     public static final Map<String, EventCard> eventCards = new HashMap<>();
@@ -65,6 +69,8 @@ public class Cards {
         BOOST = registerCard(new BoostCard());
 
         BLOOD = registerEventCard(new BloodCard());
+        GUARDIAN = registerEventCard(new GuardianCard());
+        DISMANTLE = registerEventCard(new DismantleCard());
     }
 
 }

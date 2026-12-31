@@ -5,6 +5,7 @@ import com.spaxxv.cardsmp.cards.CardInstance;
 import com.spaxxv.cardsmp.cards.CardManager;
 import com.spaxxv.cardsmp.data.values.DataInt;
 import com.spaxxv.cardsmp.events.AbilityEvent;
+import com.spaxxv.cardsmp.util.Cooldown;
 import net.kyori.adventure.text.Component;
 import net.kyori.adventure.text.TextComponent;
 import net.kyori.adventure.text.format.NamedTextColor;
@@ -69,7 +70,8 @@ public class AbilityManager {
         Map<AbilitySlot, AbilityInstance> abilityData = playerAbilityData(playerUUID);
         if (abilityData.containsKey(ability.getAbility().slot)) {
             ability.getAbility().onEnd(new AbilityEvent(ability.getPlayer(), ability.getAbility(), ability.data, ability.remainingTicks, AbilityEvent.Type.END_DISCONNECT));
-            ability.getPlayer().setCooldown(cooldownKey(ability.getAbility().slot), ability.getCooldown());
+//            ability.getPlayer().setCooldown(cooldownKey(ability.getAbility().slot), ability.getCooldown());
+            Cooldown.setCooldown(ability.getPlayer(), cooldownKey(ability.getAbility().slot), ability.getCooldown());
             abilityData.remove(ability.getAbility().slot);
         }
     }
@@ -78,7 +80,8 @@ public class AbilityManager {
         Map<AbilitySlot, AbilityInstance> abilityData = playerAbilityData(playerUUID);
         if (abilityData.containsKey(ability.getAbility().slot)) {
             ability.getAbility().onEnd(new AbilityEvent(ability.getPlayer(), ability.getAbility(), ability.data, ability.remainingTicks, AbilityEvent.Type.END));
-            ability.getPlayer().setCooldown(cooldownKey(ability.getAbility().slot), ability.getCooldown());
+//            ability.getPlayer().setCooldown(cooldownKey(ability.getAbility().slot), ability.getCooldown());
+            Cooldown.setCooldown(ability.getPlayer(), cooldownKey(ability.getAbility().slot), ability.getCooldown());
             abilityData.remove(ability.getAbility().slot);
         }
     }
@@ -86,7 +89,8 @@ public class AbilityManager {
         if (abilityData.containsKey(slot)) {
             AbilityInstance ability = abilityData.get(slot);
             ability.getAbility().onEnd(new AbilityEvent(ability.getPlayer(), ability.getAbility(), ability.data, ability.remainingTicks, disconnect ? AbilityEvent.Type.END_DISCONNECT : AbilityEvent.Type.END));
-            ability.getPlayer().setCooldown(cooldownKey(slot), ability.getCooldown());
+//            ability.getPlayer().setCooldown(cooldownKey(slot), ability.getCooldown());
+            Cooldown.setCooldown(ability.getPlayer(), cooldownKey(slot), ability.getCooldown());
             activeAbilities.remove(ability);
             abilityData.remove(slot);
         }
@@ -263,12 +267,15 @@ public class AbilityManager {
         return abilityData.containsKey(slot);
     }
     public static void clearCooldown(Player player, AbilitySlot slot) {
-        player.setCooldown(cooldownKey(slot), 0);
+        Cooldown.setCooldown(player, cooldownKey(slot), 0);
+//        player.setCooldown(cooldownKey(slot), 0);
     }
     public static int getCooldown(Player player, AbilitySlot slot) {
-        return player.getCooldown(cooldownKey(slot));
+        return Cooldown.getCooldown(player, cooldownKey(slot));
+//        return player.getCooldown(cooldownKey(slot));
     }
     public static boolean onCooldown(Player player, AbilitySlot slot) {
-        return getCooldown(player, slot) > 0;
+        return Cooldown.onCooldown(player, cooldownKey(slot));
+//        return getCooldown(player, slot) > 0;
     }
 }

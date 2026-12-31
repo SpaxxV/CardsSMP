@@ -4,7 +4,7 @@ plugins {
 }
 
 group = 'com.spaxxv'
-version = 'build1.2.2stable2'
+version = 'build1.2.3stable'
 
 repositories {
     mavenCentral()
