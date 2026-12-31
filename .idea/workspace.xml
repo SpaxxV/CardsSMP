@@ -4,20 +4,11 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="72aa2386-f900-4810-974d-b545cc9aa2fd" name="Changes" comment="CardSMP 1.2.2">
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/classes/event/DismantleCard.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/classes/event/GuardianCard.java" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/util/Cooldown.java" afterDir="false" />
+    <list default="true" id="72aa2386-f900-4810-974d-b545cc9aa2fd" name="Changes" comment="CardSMP 1.3.0">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/build.gradle" beforeDir="false" afterPath="$PROJECT_DIR$/build.gradle" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/abilities/AbilityManager.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/abilities/AbilityManager.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/Cards.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/Cards.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/classes/BountyCard.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/cards/classes/BountyCard.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/events/CardSMPEventHandlers.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/events/CardSMPEventHandlers.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/Items.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/Items.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/classes/CardDeckItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/classes/CardDeckItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/classes/CardTapeItem.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/items/classes/CardTapeItem.java" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/src/main/resources/config.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/config.yml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/util/Cooldown.java" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/java/com/spaxxv/cardsmp/util/Cooldown.java" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/src/main/resources/plugin.yml" beforeDir="false" afterPath="$PROJECT_DIR$/src/main/resources/plugin.yml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
@@ -92,61 +83,61 @@
 }</component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.0" />
-      <entry key="MS500" value="1.0002290957769675" />
-      <entry key="S2" value="1.2255615463511187" />
-      <entry key="S5" value="2.3371851671443578" />
-      <entry key="S10" value="3.97666631429431" />
-      <entry key="S30" value="8.769430690046946" />
-      <entry key="S60" value="14.706601776060321" />
-      <entry key="M2" value="24.214002399222586" />
-      <entry key="M5" value="42.8524819884217" />
-      <entry key="M10" value="58.97960033200995" />
-      <entry key="M15" value="70.89135115895685" />
-      <entry key="M30" value="105.32853722456603" />
-      <entry key="H1" value="154.41731965446053" />
-      <entry key="H2" value="202.34585440446145" />
-      <entry key="H4" value="249.77476776897177" />
-      <entry key="D1" value="355.34996909596856" />
-      <entry key="W1" value="390.3399019739197" />
+      <entry key="MS100" value="1.0020919511583135" />
+      <entry key="MS500" value="1.44615290527902" />
+      <entry key="S2" value="2.3630560621020527" />
+      <entry key="S5" value="2.7149993873352054" />
+      <entry key="S10" value="2.884332636700038" />
+      <entry key="S30" value="3.5990315644581035" />
+      <entry key="S60" value="5.867674879162792" />
+      <entry key="M2" value="13.133179979933496" />
+      <entry key="M5" value="33.41625747192029" />
+      <entry key="M10" value="53.36645841858346" />
+      <entry key="M15" value="67.30702054182892" />
+      <entry key="M30" value="104.01244630501039" />
+      <entry key="H1" value="154.98627773012518" />
+      <entry key="H2" value="204.76490934942416" />
+      <entry key="H4" value="253.5582024408761" />
+      <entry key="D1" value="360.82346279679194" />
+      <entry key="W1" value="396.25726203335995" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
-      <entry key="MS500" value="3.781755241637747E-131" />
-      <entry key="S2" value="2.983084140617852E-33" />
-      <entry key="S5" value="1.626151359584236E-13" />
-      <entry key="S10" value="6.91639462739367E-7" />
-      <entry key="S30" value="0.026742349246646473" />
-      <entry key="S60" value="0.5366522108600281" />
-      <entry key="M2" value="3.2964821826362454" />
-      <entry key="M5" value="14.079091920184919" />
-      <entry key="M10" value="27.8873795208056" />
-      <entry key="M15" value="39.59432246324003" />
-      <entry key="M30" value="72.03072396058711" />
-      <entry key="H1" value="116.04236458129029" />
-      <entry key="H2" value="159.01959879938514" />
-      <entry key="H4" value="202.40441244836376" />
-      <entry key="D1" value="299.1244766457243" />
-      <entry key="W1" value="330.9535260618763" />
+      <entry key="MS500" value="6.422230859141121E-242" />
+      <entry key="S2" value="6.055689891582432E-61" />
+      <entry key="S5" value="1.361947027417608E-24" />
+      <entry key="S10" value="2.0016096656765846E-12" />
+      <entry key="S30" value="3.810945732587155E-4" />
+      <entry key="S60" value="0.06406333258774631" />
+      <entry key="M2" value="1.1389614759092896" />
+      <entry key="M5" value="9.203604869601701" />
+      <entry key="M10" value="22.547550457147945" />
+      <entry key="M15" value="34.363233460102215" />
+      <entry key="M30" value="67.10398832753967" />
+      <entry key="H1" value="112.00356508355925" />
+      <entry key="H2" value="156.22779090233345" />
+      <entry key="H4" value="200.61980093337382" />
+      <entry key="D1" value="298.68328669484646" />
+      <entry key="W1" value="330.88374825407794" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="0.9592641193252643" />
-      <entry key="MS500" value="0.9919438626175004" />
-      <entry key="S2" value="1.2229546363666526" />
-      <entry key="S5" value="2.335065805906852" />
-      <entry key="S10" value="3.974803752601705" />
-      <entry key="S30" value="8.794206194617685" />
-      <entry key="S60" value="15.234242073296558" />
-      <entry key="M2" value="27.47604858451652" />
-      <entry key="M5" value="56.86609191408593" />
-      <entry key="M10" value="86.80251442456066" />
-      <entry key="M15" value="110.42398584806789" />
-      <entry key="M30" value="177.30005683650108" />
-      <entry key="H1" value="270.4098970761056" />
-      <entry key="H2" value="361.33052850402794" />
-      <entry key="H4" value="452.1564517986686" />
-      <entry key="D1" value="654.468611173681" />
-      <entry key="W1" value="721.2924968043982" />
+      <entry key="MS100" value="0.9480763944740273" />
+      <entry key="MS500" value="1.4313917094885724" />
+      <entry key="S2" value="2.3572735513292646" />
+      <entry key="S5" value="2.7123569939630205" />
+      <entry key="S10" value="2.882930173585039" />
+      <entry key="S30" value="3.5988163831537348" />
+      <entry key="S60" value="5.9303225509495165" />
+      <entry key="M2" value="14.260044612788692" />
+      <entry key="M5" value="42.57696534673153" />
+      <entry key="M10" value="75.86183922642437" />
+      <entry key="M15" value="101.61668366335385" />
+      <entry key="M30" value="171.06126311702917" />
+      <entry key="H1" value="266.94178008569077" />
+      <entry key="H2" value="360.9583844885801" />
+      <entry key="H4" value="454.1554732407869" />
+      <entry key="D1" value="659.5009231764083" />
+      <entry key="W1" value="727.1400792019552" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -304,7 +295,15 @@
       <option name="project" value="LOCAL" />
       <updated>1796538793040</updated>
     </task>
-    <option name="localTasksCounter" value="9" />
+    <task id="LOCAL-00009" summary="CardSMP 1.3.0">
+      <option name="closed" value="true" />
+      <created>1798686172615</created>
+      <option name="number" value="00009" />
+      <option name="presentableId" value="LOCAL-00009" />
+      <option name="project" value="LOCAL" />
+      <updated>1798686172615</updated>
+    </task>
+    <option name="localTasksCounter" value="10" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -329,6 +328,7 @@
     <MESSAGE value="CardSMP 1.1.1&#10;Added self &amp; trusted damage protection for Inferno fireballs&#10;Fixed Boost Card ability1's exp steal" />
     <MESSAGE value="CardSMP 1.2.1" />
     <MESSAGE value="CardSMP 1.2.2" />
-    <option name="LAST_COMMIT_MESSAGE" value="CardSMP 1.2.2" />
+    <MESSAGE value="CardSMP 1.3.0" />
+    <option name="LAST_COMMIT_MESSAGE" value="CardSMP 1.3.0" />
   </component>
 </project>

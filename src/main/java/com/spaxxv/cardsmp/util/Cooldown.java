@@ -12,7 +12,7 @@ public class Cooldown {
     private Cooldown() {}
     private static Cooldown getCooldownMap(Player p) {
         String id = p.getPlayerProfile().getId().toString();
-        if (allCooldowns.containsKey(id)) {
+        if (!allCooldowns.containsKey(id)) {
             allCooldowns.put(id, new Cooldown());
         }
         return allCooldowns.get(id);

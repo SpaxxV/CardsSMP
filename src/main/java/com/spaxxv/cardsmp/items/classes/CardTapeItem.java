@@ -23,7 +23,7 @@ public class CardTapeItem extends BasicItem {
             event.setCancelled(true);
             if (CardManager.hasCard(event.getPlayer())) {
                 CardInstance currentCard = CardManager.getCard(event.getPlayer());
-                if (currentCard != null && currentCard.tearLevel > 0) {
+                if (currentCard != null && currentCard.tearLevel > 0 && currentCard.tearLevel != 5) {
                     currentCard.tearLevel--;
                     CardManager.equipCard(event.getPlayer(), currentCard, true);
                     String m = "";

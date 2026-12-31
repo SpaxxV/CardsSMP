@@ -493,7 +493,7 @@ public class CardSMPEventHandlers implements Listener {
         Entity attacker;
         if ((attacker = event.getDamageSource().getCausingEntity()) != null) {
             if (attacker instanceof Player attackingPlayer) {
-                if (AbilityManager.isActive(attackingPlayer, Cards.BOUNTY.passive()) || CardSMP.instance.getRng().nextDouble() > CardSMP.config.getDouble("cardsmp.head-drop-chance")) {
+                if (AbilityManager.isActive(attackingPlayer, Cards.BOUNTY.passive()) || CardSMP.instance.getRng().nextDouble() < CardSMP.config.getDouble("cardsmp.head-drop-chance")) {
                     Location deathLocation = event.getPlayer().getLocation();
                     ItemStack playerHead = new ItemStack(Material.PLAYER_HEAD, 1);
                     playerHead.setData(DataComponentTypes.PROFILE, ResolvableProfile.resolvableProfile(event.getPlayer().getPlayerProfile()));
